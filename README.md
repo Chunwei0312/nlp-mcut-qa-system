@@ -37,3 +37,22 @@
 - [x] **觀測儀表板與報告**：
   - [x] 成功繪製 4 拼圖資料觀測儀表板 (4-Panel Dashboard)。
   - [x] 成功將核心評估指標匯出為根目錄下的 `metrics.json`。
+
+### Week 10：從計數到向量——關鍵字檢索與語意檢索比較
+
+本週課程目前只教完第 1 節，使用第 8 週切好的校規 chunks，練習 jieba 斷詞、TF-IDF 與 BM25 關鍵字檢索（任務 1-A、1-B；TODO 1、2）。第 2、3 節待後續授課。
+
+- [x] **環境設定**：新增 `jieba`、`rank_bm25`、`scikit-learn`、`sentence-transformers`，並將 `models/` 與 `data/embeddings/` 加入 `.gitignore`。
+- [x] **資料載入**：讀取教務、圖書資訊、學務三類資料，共 9 份文件、345 個 chunks。
+- [x] **關鍵字檢索**：使用 jieba 斷詞，建立 TF-IDF 與 BM25 檢索，依分數由高到低取出前三名。
+- [x] **第 1 節檢查與觀察**：任務 1-B 的保存輸出顯示回傳筆數與分數排序斷言通過；比較精確用詞與口語問法，觀察關鍵字檢索的限制。
+
+本週相關檔案與目前用途：
+
+| 檔案 | 變更與用途 |
+|---|---|
+| [notebooks/10_setup.ipynb](notebooks/10_setup.ipynb) | 課前設定：安裝套件與設定環境；模型與向量預先計算供第 2 節使用。 |
+| [notebooks/10_vector_similarity.ipynb](notebooks/10_vector_similarity.ipynb) | 第 1 節：資料載入、jieba 斷詞、TF-IDF 與 BM25，保留本節執行輸出；第 2、3 節待後續授課與驗證。 |
+| [requirements.txt](requirements.txt) | 更新：加入本週使用的四個 NLP 與檢索套件。 |
+| [.gitignore](.gitignore) | 更新：排除模型與向量快取。 |
+| [AI_USAGE.md](AI_USAGE.md) | 更新：記錄 Week 10 第 1 節的 AI 協作、輸出核對與學習觀察。 |
