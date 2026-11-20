@@ -40,7 +40,7 @@
 
 ### Week 10：從計數到向量——關鍵字檢索與語意檢索比較
 
-本週課程目前只教完第 1 節，使用第 8 週切好的校規 chunks，練習 jieba 斷詞、TF-IDF 與 BM25 關鍵字檢索（任務 1-A、1-B；TODO 1、2）。第 2、3 節待後續授課。
+Week 10 完成第 1 節，使用第 8 週切好的校規 chunks，練習 jieba 斷詞、TF-IDF 與 BM25 關鍵字檢索（任務 1-A、1-B；TODO 1、2）。第 2、3 節於 Week 11 接續完成，紀錄見下方。
 
 - [x] **環境設定**：新增 `jieba`、`rank_bm25`、`scikit-learn`、`sentence-transformers`，並將 `models/` 與 `data/embeddings/` 加入 `.gitignore`。
 - [x] **資料載入**：讀取教務、圖書資訊、學務三類資料，共 9 份文件、345 個 chunks。
@@ -52,7 +52,36 @@
 | 檔案 | 變更與用途 |
 |---|---|
 | [notebooks/10_setup.ipynb](notebooks/10_setup.ipynb) | 課前設定：安裝套件與設定環境；模型與向量預先計算供第 2 節使用。 |
-| [notebooks/10_vector_similarity.ipynb](notebooks/10_vector_similarity.ipynb) | 第 1 節：資料載入、jieba 斷詞、TF-IDF 與 BM25，保留本節執行輸出；第 2、3 節待後續授課與驗證。 |
+| [notebooks/10_vector_similarity.ipynb](notebooks/10_vector_similarity.ipynb) | Week 10 完成第 1 節：資料載入、jieba 斷詞、TF-IDF 與 BM25，保留執行輸出；Week 11 接續完成第 2、3 節。 |
 | [requirements.txt](requirements.txt) | 更新：加入本週使用的四個 NLP 與檢索套件。 |
 | [.gitignore](.gitignore) | 更新：排除模型與向量快取。 |
 | [AI_USAGE.md](AI_USAGE.md) | 更新：記錄 Week 10 第 1 節的 AI 協作、輸出核對與學習觀察。 |
+
+### Week 11：語意檢索與三種檢索方法比較
+
+本週接續完成 `notebooks/10_vector_similarity.ipynb` 的第 2、3 節（TODO 3–7），沿用原本的檔名。使用 345 個校規 chunks，比較關鍵字檢索與語意檢索找答案的效果。
+
+- [x] **cosine 相似度**：完成函式，通過方向相同與互相垂直的範例檢查。
+- [x] **句向量檢索**：使用本機的 `BAAI/bge-small-zh-v1.5` 模型與 512 維 chunk 向量，把問題轉成向量後取出最相近的前三筆，保留檢查與檢索輸出。
+- [x] **十題結果比較**：比較 TF-IDF、BM25 與語意檢索，對照條文判斷前三名有沒有能回答問題的內容。
+- [x] **自訂問題與反思**：加入表單編號與口語問法兩個問題，觀察哪種檢索比較容易找對，並完成三題白話反思。
+- [x] **結果匯出與 AI 紀錄**：保存比較結果 JSON，補上 Week 11 的提問、答案核對與需要補充的觀念。
+
+十題的 `hit@3`（前三名中有正確條文的題目比例）：
+
+| 方法 | 命中題數 | hit@3 |
+|---|---:|---:|
+| TF-IDF | 4 / 10 | 0.4 |
+| BM25 | 5 / 10 | 0.5 |
+| 語意檢索（dense） | 8 / 10 | 0.8 |
+
+這組問題中，語意檢索比較能找到口語問法對應的規定，但 Q04、Q08 三種方法都沒命中。正確條文仍在資料裡，因此除了看分數，也要確認找到的內容真的能回答問題。
+
+本週新增或更新的檔案：
+
+| 檔案 | 變更與用途 |
+|---|---|
+| [notebooks/10_vector_similarity.ipynb](notebooks/10_vector_similarity.ipynb) | 更新：完成第 2、3 節程式、十題命中判斷、兩個自訂問題與三題反思，保留執行輸出。 |
+| [week10_retrieval_comparison.json](week10_retrieval_comparison.json) | 新增：記錄模型、chunk 數量、十題前三名、命中判斷、命中率及自訂問題；沿用 Notebook 原本的檔名與 `week: 10` 欄位。 |
+| [AI_USAGE.md](AI_USAGE.md) | 更新：新增 Week 11 的 AI 使用與查證紀錄。 |
+| [README.md](README.md) | 更新：新增 Week 11 的完成項目、比較結果與檔案說明。 |
